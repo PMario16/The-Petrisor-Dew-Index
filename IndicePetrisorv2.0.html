@@ -1,0 +1,134 @@
+
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Indicele Petrișor — Calculator de condens</title>
+<style>
+:root{color-scheme:dark;--bg:#06101d;--panel:rgba(12,27,45,.9);--line:rgba(139,190,224,.2);--text:#eaf5ff;--muted:#9bb2c8;--cyan:#62d8ef;--green:#4bd69a;--yellow:#f2ca63;--orange:#ff9b59;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 5%,#12304a 0,transparent 35%),radial-gradient(ellipse at 85% 20%,#142642 0,transparent 30%),linear-gradient(145deg,#040a13,#091a2b 60%,#050d18);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 10% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 30%,#9eeaff 99%,transparent),radial-gradient(1px 1px at 40% 75%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 82%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 55%,#fff 99%,transparent);background-size:230px 210px,310px 280px,190px 240px,360px 330px,270px 260px;animation:drift 45s linear infinite}
+@keyframes drift{to{transform:translateY(-25px)}}
+main{position:relative;width:min(1080px,calc(100% - 32px));margin:34px auto 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid #4bbbd6;border-radius:14px;display:grid;place-items:center;color:var(--cyan);font-size:23px;background:#0d2639;box-shadow:0 0 25px #42c9e533}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:700}.brand h1{font-size:clamp(21px,4vw,30px);margin:3px 0 0}.lang{background:#10263b;color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:12px;font-weight:700;cursor:pointer}
+.intro{color:var(--muted);line-height:1.6;margin:0 0 22px;max-width:760px}.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0005;backdrop-filter:blur(12px)}h2{font-size:17px;margin:0 0 20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#bfd0df;font-weight:650}input,select{width:100%;background:#071625;border:1px solid #29445c;border-radius:10px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62d8ef1b}.hint{font-size:11px;color:#829bb2;line-height:1.4}.actions{display:flex;gap:10px;margin-top:20px}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer;font-size:14px}.primary{background:linear-gradient(100deg,#43c9e7,#72e1db);color:#06202c;flex:1}.secondary{background:#1b3045;color:#d9e8f5;border:1px solid var(--line)}.btn:hover{filter:brightness(1.09)}.result{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%}.result-kicker{font-size:12px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase}.score{font-size:clamp(78px,12vw,112px);font-weight:800;line-height:1.05;margin:12px 0 5px;color:var(--green);text-shadow:0 0 35px currentColor}.level{font-size:22px;font-weight:750;margin:8px 0}.description{max-width:340px;color:var(--muted);line-height:1.55;font-size:14px;min-height:44px}.meter{width:100%;height:9px;background:#20364a;border-radius:20px;overflow:hidden;margin:22px 0 10px}.meter>span{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .35s}.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;margin-top:13px}.scale span{height:8px;border-radius:20px;background:#263b50;opacity:.65}.scale span.active{opacity:1;box-shadow:0 0 12px currentColor}.note{font-size:11px;color:#7892a9;margin-top:17px;line-height:1.5}.toast{display:none;margin-top:15px;padding:10px 13px;border-radius:10px;background:#4b1728;border:1px solid #ff647c66;color:#ffdce3;font-size:12px}.toast.show{display:block}.formula{margin-top:18px;color:#8da7bd;font-size:11px;line-height:1.6}.formula strong{color:#c6d9e8}.footer{text-align:center;color:#6e879e;font-size:11px;margin-top:22px}
+@media(max-width:760px){main{margin-top:20px}.layout{grid-template-columns:1fr}.panel{padding:20px}.result{min-height:340px}.top{align-items:flex-start}.fields{gap:12px}}@media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div class="brand"><div class="logo">✧</div><div><div class="eyebrow" data-i18n="eyebrow">ASTROFOTOGRAFIE · METEO</div><h1 data-i18n="title">Indicele Petrișor</h1></div></div>
+  <select class="lang" id="language" aria-label="Language">
+    <option value="ro">🇷🇴 Română</option><option value="en">🇬🇧 English</option>
+  </select>
+</header>
+<p class="intro" data-i18n="intro">Estimează riscul de condens pentru echipamentul optic, folosind condițiile meteorologice și înălțimea obiectului fotografiat pe cer.</p>
+<div class="layout">
+<section class="panel">
+<h2 data-i18n="inputs">Date de intrare</h2>
+<form id="calculatorForm">
+<div class="fields">
+<div class="field"><label for="temperature" data-i18n="temperature">Temperatura aerului (°C)</label><input id="temperature" type="number" step="any" value="8" required></div>
+<div class="field"><label for="dewpoint" data-i18n="dewpoint">Punctul de rouă (°C)</label><input id="dewpoint" type="number" step="any" value="3" required></div>
+<div class="field"><label for="humidity" data-i18n="humidity">Umiditate relativă (%)</label><input id="humidity" type="number" min="0" max="100" step="any" value="70" required><span class="hint" data-i18n="humidityHint">Valoare între 0 și 100.</span></div>
+<div class="field"><label for="wind" data-i18n="wind">Viteza vântului</label><input id="wind" type="number" min="0" step="any" value="3" required><span class="hint" data-i18n="windHint">Folosește aceeași unitate ca în algoritmul tău.</span></div>
+<div class="field"><label for="height" data-i18n="height">Înălțimea obiectului fotografiat pe cer (°)</label><input id="height" type="number" min="0" max="90" step="any" value="45" required><span class="hint" data-i18n="heightHint">Unghi față de orizont: între 0° și 90°.</span></div>
+<div class="field"><label for="optics" data-i18n="optics">Configurația opticii</label><select id="optics"><option value="0.5" data-i18n="exposed">Optică expusă</option><option value="0" selected data-i18n="standard">Optică standard (fără parasolar)</option><option value="-0.5" data-i18n="protected">Optică protejată cu parasolar</option></select></div>
+</div>
+<div class="actions"><button class="btn primary" type="submit" data-i18n="calculate">Calculează indicele</button><button class="btn secondary" type="button" id="resetButton" data-i18n="reset">Resetează</button></div>
+</form>
+<div class="formula"><strong data-i18n="logicTitle">Priorități de calcul:</strong> ΔT ≤ 0 → indice 5; 0 &lt; ΔT ≤ 3,4 → indice 4<br><span data-i18n="formulaNote">Rezultatul este o estimare conform scalei Petrisor.</span></div>
+</section>
+<section class="panel result" aria-live="polite">
+<div class="result-kicker" data-i18n="resultKicker">REZULTATUL CALCULULUI</div>
+<div class="score" id="score">—</div>
+<div class="level" id="level" data-i18n="waiting">Așteaptă calculul</div>
+<div class="description" id="description" data-i18n="description">Completează datele meteo și apasă „Calculează indicele”.</div>
+<div class="meter"><span id="meterFill"></span></div>
+<div class="scale" id="scale"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="note" id="deltaText" data-i18n="deltaDefault">Diferența temperatură–punct de rouă: —</div>
+</section>
+</div>
+<div class="footer" data-i18n="footer">Indicele Petrișor · Calculator independent</div>
+</main>
+<script>
+(() => {
+"use strict";
+const translations = {
+ro:{
+eyebrow:"ASTROFOTOGRAFIE · METEO",title:"Indicele Petrișor",intro:"Estimează riscul de condens pentru echipamentul optic, folosind condițiile meteorologice și înălțimea obiectului fotografiat pe cer.",inputs:"Date de intrare",temperature:"Temperatura aerului (°C)",dewpoint:"Punctul de rouă (°C)",humidity:"Umiditate relativă (%)",humidityHint:"Valoare între 0 și 100.",wind:"Viteza vântului (Km/h)",windHint:"Folosește km/h.",height:"Înălțimea obiectului fotografiat pe cer (°)",heightHint:"Unghi față de orizont: între 0° și 90°.",optics:"Configurația opticii",exposed:"Optică expusă",standard:"Optică standard (fără parasolar)",protected:"Optică protejată cu parasolar",calculate:"Calculează indicele",reset:"Resetează",logicTitle:"Priorități de calcul:",formulaNote:"Rezultatul este o estimare conform scalei Petrișor.",resultKicker:"REZULTATUL CALCULULUI",waiting:"Așteaptă calculul",description:"Completează datele meteo și apasă „Calculează indicele”.",deltaDefault:"Diferența temperatură–punct de rouă: —",footer:"Indicele Petrișor · Calculator independent, într-un singur fișier HTML",invalid:"Verifică datele introduse. Umiditatea trebuie să fie 0–100%, înălțimea 0–90°, iar vântul nu poate fi negativ.",level:["Condiții ideale","Risc redus","Atenție","Pericol de condens","Condens aproape sigur","Risc critic"],desc:["Condiții foarte bune pentru sesiunea de astrofotografie.","Risc redus de condens; monitorizează periodic echipamentul.","Condiții de atenție. Urmărește evoluția temperaturii și a umidității.","Risc crescut de condens. Protecția opticii este recomandată.","Condensul este foarte probabil. Ia măsuri de protecție a opticii.","Risc critic: aburirea este iminentă, iar condensul este considerat sigur în condițiile introduse."],delta:"Diferența temperatură–punct de rouă",critical:"ATENȚIE: risc critic de condens!"},
+en:{
+eyebrow:"ASTROPHOTOGRAPHY · WEATHER",title:"Petrișor Index",intro:"Estimate condensation risk for your optical equipment using weather conditions and the altitude of the object being photographed.",inputs:"Input data",temperature:"Air temperature (°C)",dewpoint:"Dew point (°C)",humidity:"Relative humidity (%)",humidityHint:"Enter a value from 0 to 100.",wind:"Wind speed (Km/h)",windHint:"Use km/h.",height:"Altitude of the photographed object (°)",heightHint:"Angle above the horizon: from 0° to 90°.",optics:"Optical configuration",exposed:"Exposed optics",standard:"Standard optics (no dew shield)",protected:"Optics protected with a dew shield",calculate:"Calculate index",reset:"Reset",logicTitle:"Calculation priority:",formulaNote:"The result is an estimate based on the Petrisor scale.",resultKicker:"CALCULATION RESULT",waiting:"Awaiting calculation",description:"Enter the weather data and click “Calculate index”.",deltaDefault:"Temperature–dew point difference: —",footer:"Petrișor Index · Standalone calculator in a single HTML file",invalid:"Please check your inputs. Humidity must be 0–100%, altitude 0–90°, and wind speed cannot be negative.",level:["Ideal conditions","Low risk","Caution","Condensation danger","Condensation almost certain","Critical risk"],desc:["Very good conditions for an astrophotography session.","Low condensation risk; check your equipment periodically.","Caution is advised. Monitor temperature and humidity changes.","Elevated condensation risk. Optical protection is recommended.","Condensation is very likely. Take measures to protect the optics.","Critical risk: fogging is imminent and condensation is considered certain under the entered conditions."],delta:"Temperature–dew point difference",critical:"WARNING: critical condensation risk!"}
+};
+let lang="ro";
+const $=id=>document.getElementById(id);
+function t(key){return translations[lang][key]}
+function setLanguage(next){
+ lang=next;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key]!==undefined)el.textContent=translations[lang][key]});
+ $("language").value=lang;
+}
+$("language").addEventListener("change",e=>setLanguage(e.target.value));
+function windCorrection(v,U,T){
+ if(v>=0&&v<=4.9)return 0.25;
+ if(v>4.9&&v<=20)return -1;
+ if(v>20&&v<=25)return -2;
+ if(v>25)return -((13*(U-15)+120*(10-T))/468);
+ throw new Error("Invalid wind speed");
+}
+function classify(value){
+ if(value<0.5)return 0;
+ if(value<1.5)return 1;
+ if(value<2.5)return 2;
+ if(value<3.5)return 3;
+ if(value<=4.5)return 4;
+ return 5;
+}
+function calculate(event){
+ event.preventDefault();
+ if(!$("calculatorForm").reportValidity())return;
+ const T=Number($("temperature").value),Td=Number($("dewpoint").value),U=Number($("humidity").value),v=Number($("wind").value),h=Number($("height").value),Co=Number($("optics").value);
+ if(![T,Td,U,v,h,Co].every(Number.isFinite)||U<0||U>100||v<0||h<0||h>90){alert(t("invalid"));return}
+ const delta=T-Td;
+ let Ip;
+ if(delta<=0)Ip=5;
+ else if(delta<=3.4)Ip=4;
+ else{
+  const base=(13*(U-15)+120*(10-T))/468;
+  const Cv=windCorrection(v,U,T);
+  const Cr=0.5*Math.sin(h*Math.PI/180);
+  Ip=Math.max(0,base+Cv+Co+Cr);
+ }
+ const level=delta<=0?5:(delta<=3.4?4:classify(Ip));
+ const levelName=t("level")[level];
+ $("score").textContent=String(level);
+ $("level").textContent=`${levelName} · ${lang==="ro"?"Nivel":"Level"} ${level}`;
+ $("description").textContent=t("desc")[level];
+ const colors=["#4bd69a","#8edb8a","#f2ca63","#ffb05f","#ff875e","#ff647c"];
+ $("score").style.color=colors[level];
+ $("meterFill").style.width=(level/5*100)+"%";$("meterFill").style.background=colors[level];
+ [...$("scale").children].forEach((el,i)=>{el.classList.toggle("active",i<=level);el.style.color=colors[level]});
+ $("deltaText").textContent=`${t("delta")}: ${delta.toFixed(2)} °C`;
+ $("toast").textContent=level===5?t("critical"):"";$("toast").classList.toggle("show",level===5);
+}
+function resetAll(){
+ $("calculatorForm").reset();
+ $("score").textContent="—";$("score").style.color="var(--green)";
+ $("level").textContent=t("waiting");$("description").textContent=t("description");
+ $("meterFill").style.width="0%";$("meterFill").style.background="var(--green)";
+ [...$("scale").children].forEach(el=>el.classList.remove("active"));
+ $("toast").textContent="";$("toast").classList.remove("show");
+ $("deltaText").textContent=t("deltaDefault");
+}
+$("calculatorForm").addEventListener("submit",calculate);
+$("resetButton").addEventListener("click",resetAll);
+$("language").addEventListener("change",()=>{if($("score").textContent!=="—"){$("level").textContent=`${t("level")[Number($("score").textContent)]} · ${lang==="ro"?"Nivel":"Level"} ${$("score").textContent}`;$("description").textContent=t("desc")[Number($("score").textContent)];$("deltaText").textContent=$("deltaText").textContent.replace(/^.*?: /,t("delta")+": ");if($("toast").classList.contains("show"))$("toast").textContent=t("critical")}});
+setLanguage("ro");
+})();
+</script>
+</body>
+</html>
