@@ -11,9 +11,9 @@ The Petrisor Dew Index is an astrophotography weather scale and calculator desig
 Indicele de Rouă Petrișor este o scală pentru astrofotografie, dar și un calculator care determină riscul de condens, rouă care se poate forma pe optică in timpul sesiunilor de astrofotografie. Ajută astrofotografii să decidă când să folosească benzile de încălzire (dew heaters), dar și pentru evaluarea riscului în timpul unei sesiuni.
 [Accesează calculatorul live](https://pmario16.github.io/The-Petrisor-Dew-Index/)
 # Funcționalități
-* Ghidare Calculatorul ajută să determini indicele Petrișor rapid și ușor, dându-ți o valoare și o sugestie imediat.
-* Interfață bilingvă Valabil atât în română (RO), cât și în engleză (EN).
-* Estimarea Riscului de Condens Evaluează temperatura aerului, umiditatea relativă, punctul de rouă și altitudinea la care se află obiectul fotografiat pentru a calcula riscul de condens pentru telescoape și obiective.
+* Ghidare: Calculatorul ajută să determini indicele Petrișor rapid și ușor, dându-ți o valoare și o sugestie imediat.
+* Interfață bilingvă: Valabil atât în română (RO), cât și în engleză (EN).
+* Estimarea Riscului de Condens: Evaluează temperatura aerului, umiditatea relativă, punctul de rouă și altitudinea la care se află obiectul fotografiat pentru a calcula riscul de condens pentru telescoape și obiective.
 * Poți să alegi nivelul de protecție al obiectivelor tale, iar calculator va estima riscul, luănd în calcul acest aspect.
 # Copyright and License 
 **Copyright © 2026 PETRISOR MARIO ANDREI. All Rights Reserved.**
