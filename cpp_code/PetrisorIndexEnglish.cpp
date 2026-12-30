@@ -11,11 +11,10 @@ int main()
     while(ok!=0)
     {
         f>>T>>U>>h>>v; // T is the difference between air temperature and dew point
-        if(T<=3.4)
-            cout<<"The Petrisor index is: "<<4<<endl;
         if(T<=0)
             cout<<"The Petrisor index is: "<<5<<endl;
         else
+            if(T>3.4)
         {
             if(v>=0 && v<=4.9)
                 Cv=0.25;
@@ -40,6 +39,8 @@ int main()
             Ip=(13*(U-15)+120*(10-T))/468+Cv+Co+Cr;
             cout<<"The Petrisor Index is: "<<Ip<<endl;
         }
+        if(T<=3.4 && T>0)
+            cout<<"The Petrisor Index is: "<<4+Co+Cr+Cv;
         ok--;
     }
     return 0;
